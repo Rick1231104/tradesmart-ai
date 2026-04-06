@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeSmart AI — Trading con Inteligencia Artificial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #050b14;
+      --bg2:       #080f1c;
+      --surface:   #0d1a2e;
+      --border:    #1a2d4a;
+      --accent:    #00e5ff;
+      --accent2:   #00ff99;
+      --accent3:   #7b5ea7;
+      --text:      #e2eaf5;
+      --muted:     #6a8aaa;
+      --glow:      0 0 24px rgba(0,229,255,.35);
+      --glow2:     0 0 24px rgba(0,255,153,.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── GRID BACKGROUND ─────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ──────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 68px;
+      background: rgba(5,11,20,.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      padding: .5rem 1.3rem;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      color: var(--accent) !important;
+      font-size: .78rem !important;
+      letter-spacing: .1em !important;
+      transition: background .2s, box-shadow .2s !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(0,229,255,.1) !important;
+      box-shadow: var(--glow) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: .3s;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────────── */
+    #inicio {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5vw 80px;
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,.3);
+      padding: .35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      animation: fadeUp .7s ease both;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: var(--glow);
+      animation: pulse 1.6s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(.7); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      color: #fff;
+      max-width: 900px;
+      animation: fadeUp .8s .1s ease both;
+    }
+
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      max-width: 540px;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.8;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .hero-btns {
+      margin-top: 2.6rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .btn-primary {
+      padding: .85rem 2.2rem;
+      background: var(--accent);
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .88rem;
+      letter-spacing: .06em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: box-shadow .25s, transform .2s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      padding: .85rem 2.2rem;
+      background: transparent;
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .88rem;
+      letter-spacing: .06em;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: border-color .25s, color .25s;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* floating stat badges */
+    .hero-stats {
+      margin-top: 4rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp .8s .45s ease both;
+    }
+
+    .stat-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.6rem;
+      text-align: left;
+    }
+
+    .stat-badge .val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-badge .val.green { color: var(--accent2); }
+
+    .stat-badge .lbl {
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-top: .2rem;
+    }
+
+    /* ambient glow blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .18;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .blob-1 { width: 520px; height: 520px; background: var(--accent); top: 10%; left: -10%; }
+    .blob-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 0; right: -5%; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTION WRAPPER ──────────────────────────────────────── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 5vw;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: #fff;
+      max-width: 600px;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    /* ─── WHAT IS ──────────────────────────────────────────────── */
+    #plataforma {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+
+    .what-text p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.9;
+      margin-top: 1.2rem;
+    }
+
+    .what-text p + p { margin-top: .8rem; }
+
+    .what-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .what-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .what-card-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .what-card-row:last-child { border-bottom: none; }
+
+    .what-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .what-icon.a { background: rgba(0,229,255,.12); }
+    .what-icon.b { background: rgba(0,255,153,.12); }
+    .what-icon.c { background: rgba(123,94,167,.18); }
+
+    .what-card-info .name { font-size: .82rem; color: #fff; }
+    .what-card-info .sub  { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+
+    .what-card-val {
+      margin-left: auto;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .up   { color: var(--accent2); }
+    .down { color: #ff4c6a; }
+
+    /* ─── BENEFITS ──────────────────────────────────────────────── */
+    #beneficios .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .benefit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 1.8rem;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 40px rgba(0,229,255,.12);
+    }
+
+    .benefit-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,229,255,.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .benefit-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: rgba(0,229,255,.1);
+      line-height: 1;
+      margin-bottom: .8rem;
+    }
+
+    .benefit-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .7rem;
+    }
+
+    .benefit-card p {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ─── DASHBOARD ─────────────────────────────────────────────── */
+    #dashboard-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dashboard-wrap {
+      margin-top: 3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .dash-header {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.02);
+    }
+
+    .dash-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .dd-red    { background: #ff5f57; }
+    .dd-yellow { background: #febc2e; }
+    .dd-green  { background: #28c840; }
+
+    .dash-title {
+      margin-left: .5rem;
+      font-size: .78rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+    }
+
+    .dash-body {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 0;
+    }
+
+    /* chart area */
+    .chart-area {
+      padding: 1.5rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .chart-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .chart-pair {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .chart-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent2);
+    }
+
+    .chart-change {
+      font-size: .75rem;
+      color: var(--accent2);
+      background: rgba(0,255,153,.1);
+      padding: .2rem .6rem;
+      border-radius: 4px;
+    }
+
+    canvas#priceChart {
+      width: 100% !important;
+      height: 200px !important;
+      display: block;
+    }
+
+    .timeframe-btns {
+      display: flex;
+      gap: .5rem;
+      margin-top: 1rem;
+    }
+
+    .tf-btn {
+      padding: .25rem .7rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .tf-btn.active, .tf-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,229,255,.08);
+    }
+
+    /* sidebar */
+    .dash-sidebar {
+      padding: 1.5rem;
+    }
+
+    .sidebar-title {
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .signal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .signal-row:last-child { border-bottom: none; }
+
+    .signal-name {
+      font-size: .8rem;
+      color: var(--text);
+    }
+
+    .signal-badge {
+      font-size: .68rem;
+      font-weight: 600;
+      padding: .2rem .6rem;
+      border-radius: 4px;
+      letter-spacing: .06em;
+    }
+
+    .buy  { background: rgba(0,255,153,.15); color: var(--accent2); }
+    .sell { background: rgba(255,76,106,.15); color: #ff4c6a; }
+    .hold { background: rgba(255,193,7,.12);  color: #ffc107; }
+
+    .signal-pct {
+      font-size: .78rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+    }
+
+    .ai-confidence {
+      margin-top: 1.5rem;
+    }
+
+    .conf-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+
+    .conf-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      margin-bottom: .8rem;
+      overflow: hidden;
+    }
+
+    .conf-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 1.2s ease;
+    }
+
+    /* ─── CONTACT ───────────────────────────────────────────────── */
+    #contacto {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: start;
+    }
+
+    .contact-info .section-title { max-width: 420px; }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.9;
+      margin-top: 1.2rem;
+      max-width: 420px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-top: 1.4rem;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .contact-detail .ic {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* form */
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-form::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .field {
+      margin-bottom: 1.2rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+
+    .field input, .field textarea, .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .75rem 1rem;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: .85rem;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,229,255,.1);
+    }
+
+    .field textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      padding: .95rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .08em;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity .2s, transform .2s;
+      margin-top: .5rem;
+    }
+
+    .form-submit:hover { opacity: .9; transform: translateY(-1px); }
+
+    #form-msg {
+      margin-top: 1rem;
+      font-size: .8rem;
+      text-align: center;
+      color: var(--accent2);
+      display: none;
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .logo { font-size: 1rem; }
+
+    footer p {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: .72rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MOBILE MENU ───────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: rgba(5,11,20,.97);
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+        padding: 0;
+        border-bottom: 1px solid var(--border);
+        transform: translateY(-120%);
+        transition: transform .35s ease;
+        z-index: 99;
+      }
+
+      .nav-links.open { transform: translateY(0); }
+
+      .nav-links li { border-bottom: 1px solid var(--border); }
+
+      .nav-links a {
+        display: block;
+        padding: 1.1rem 5vw;
+        font-size: .85rem;
+      }
+
+      .nav-cta { border: none !important; }
+
+      h1 { font-size: clamp(2rem, 10vw, 3.2rem); }
+
+      .what-grid    { grid-template-columns: 1fr; }
+      #beneficios .benefits-grid { grid-template-columns: 1fr; }
+      .dash-body    { grid-template-columns: 1fr; }
+      .dash-sidebar { border-top: 1px solid var(--border); }
+      #contacto     { grid-template-columns: 1fr; }
+      .form-row     { grid-template-columns: 1fr; }
+      footer        { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <a href="#inicio" class="logo">Trade<span>Smart</span> AI</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#plataforma">Plataforma</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────────────── -->
+<section id="inicio">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-tag">IA en tiempo real · Mercados globales</div>
+
+  <h1>Opera los mercados con<br><em>inteligencia artificial</em></h1>
+
+  <p class="hero-sub">
+    TradeSmart AI analiza miles de señales del mercado cada segundo para darte
+    predicciones precisas, alertas automáticas y decisiones sin emociones.
+  </p>
+
+  <div class="hero-btns">
+    <a href="#plataforma" class="btn-primary">Explorar plataforma</a>
+    <a href="#contacto" class="btn-ghost">Solicitar demo</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-badge">
+      <div class="val">94.7%</div>
+      <div class="lbl">Precisión de señales</div>
+    </div>
+    <div class="stat-badge">
+      <div class="val green">+312%</div>
+      <div class="lbl">ROI promedio anual</div>
+    </div>
+    <div class="stat-badge">
+      <div class="val">12ms</div>
+      <div class="lbl">Latencia de ejecución</div>
+    </div>
+    <div class="stat-badge">
+      <div class="val">47K+</div>
+      <div class="lbl">Traders activos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT IS ────────────────────────────────────────────────────── -->
+<section id="plataforma">
+  <div class="reveal">
+    <span class="section-label">¿Qué es TradeSmart AI?</span>
+    <h2 class="section-title">Una plataforma diseñada para <em>ganar</em></h2>
+  </div>
+
+  <div class="what-grid reveal">
+    <div class="what-text">
+      <p>
+        TradeSmart AI combina modelos de aprendizaje profundo con análisis
+        técnico clásico para identificar oportunidades de trading antes que
+        cualquier trader humano. Nuestros algoritmos procesan datos de más de
+        120 exchanges en tiempo real.
+      </p>
+      <p>
+        Diseñada tanto para traders principiantes como institucionales, la
+        plataforma automatiza el análisis, gestiona el riesgo y ejecuta órdenes
+        de forma instantánea, los 7 días de la semana.
+      </p>
+      <p>
+        Sin intuición. Sin emociones. Solo datos, modelos y resultados.
+      </p>
+    </div>
+
+    <div class="what-card">
+      <div class="what-card-row">
+        <div class="what-icon a">₿</div>
+        <div class="what-card-info">
+          <div class="name">BTC / USDT</div>
+          <div class="sub">Bitácora IA — hace 2 seg</div>
+        </div>
+        <div class="what-card-val up">+2.43%</div>
+      </div>
+      <div class="what-card-row">
+        <div class="what-icon b">Ξ</div>
+        <div class="what-card-info">
+          <div class="name">ETH / USDT</div>
+          <div class="sub">Señal activa · COMPRA</div>
+        </div>
+        <div class="what-card-val up">+1.78%</div>
+      </div>
+      <div class="what-card-row">
+        <div class="what-icon c">S</div>
+        <div class="what-card-info">
+          <div class="name">SOL / USDT</div>
+          <div class="sub">Análisis en proceso…</div>
+        </div>
+        <div class="what-card-val down">−0.52%</div>
+      </div>
+      <div class="what-card-row">
+        <div class="what-icon a">A</div>
+        <div class="what-card-info">
+          <div class="name">AAPL — NASDAQ</div>
+          <div class="sub">Cierre mañana · HOLD</div>
+        </div>
+        <div class="what-card-val up">+0.94%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BENEFITS ──────────────────────────────────────────────────── -->
+<section id="beneficios">
+  <div class="reveal">
+    <span class="section-label">Beneficios</span>
+    <h2 class="section-title">Todo lo que necesitas para operar <em>mejor</em></h2>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <div class="benefit-num">01</div>
+      <div class="benefit-icon">⚡</div>
+      <h3>Análisis en tiempo real</h3>
+      <p>Más de 200 indicadores técnicos y fundamentales evaluados cada 12 milisegundos. Nada se escapa.</p>
+    </div>
+    <div class="benefit-card reveal" style="transition-delay:.1s">
+      <div class="benefit-num">02</div>
+      <div class="benefit-icon">🤖</div>
+      <h3>Predicciones con IA</h3>
+      <p>Modelos LSTM y transformers entrenados con 15 años de datos históricos predicen tendencias con 94.7% de precisión.</p>
+    </div>
+    <div class="benefit-card reveal" style="transition-delay:.2s">
+      <div class="benefit-num">03</div>
+      <div class="benefit-icon">🎯</div>
+      <h3>Gestión de riesgo</h3>
+      <p>Stop-loss dinámico y sizing automático de posiciones protegen tu capital incluso en mercados volátiles.</p>
+    </div>
+    <div class="benefit-card reveal" style="transition-delay:.05s">
+      <div class="benefit-num">04</div>
+      <div class="benefit-icon">📊</div>
+      <h3>Dashboard intuitivo</h3>
+      <p>Visualizaciones claras, alertas push y reportes automáticos. Entiende tu portafolio de un vistazo.</p>
+    </div>
+    <div class="benefit-card reveal" style="transition-delay:.15s">
+      <div class="benefit-num">05</div>
+      <div class="benefit-icon">🌐</div>
+      <h3>Multi-mercado</h3>
+      <p>Crypto, forex, acciones y futuros en un solo lugar. Conecta con más de 120 exchanges globales.</p>
+    </div>
+    <div class="benefit-card reveal" style="transition-delay:.25s">
+      <div class="benefit-num">06</div>
+      <div class="benefit-icon">🔒</div>
+      <h3>Seguridad de nivel bancario</h3>
+      <p>Cifrado AES-256, autenticación 2FA y auditorías de seguridad trimestrales por terceros certificados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DASHBOARD ─────────────────────────────────────────────────── -->
+<section id="dashboard-section">
+  <div class="reveal">
+    <span class="section-label">Plataforma</span>
+    <h2 class="section-title">Dashboard <em>en vivo</em></h2>
+  </div>
+
+  <div class="dashboard-wrap reveal">
+    <div class="dash-header">
+      <div class="dash-dot dd-red"></div>
+      <div class="dash-dot dd-yellow"></div>
+      <div class="dash-dot dd-green"></div>
+      <span class="dash-title">TradeSmart AI · Terminal</span>
+    </div>
+
+    <div class="dash-body">
+      <!-- CHART -->
+      <div class="chart-area">
+        <div class="chart-topbar">
+          <div>
+            <div class="chart-pair">BTC / USDT</div>
+          </div>
+          <div style="text-align:right">
+            <div class="chart-price" id="livePrice">$67,420.50</div>
+            <span class="chart-change" id="liveChange">▲ +2.43%</span>
+          </div>
+        </div>
+        <canvas id="priceChart"></canvas>
+        <div class="timeframe-btns">
+          <button class="tf-btn active" onclick="setTF(this,'1H')">1H</button>
+          <button class="tf-btn" onclick="setTF(this,'4H')">4H</button>
+          <button class="tf-btn" onclick="setTF(this,'1D')">1D</button>
+          <button class="tf-btn" onclick="setTF(this,'1W')">1W</button>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="dash-sidebar">
+        <div class="sidebar-title">Señales IA</div>
+
+        <div class="signal-row">
+          <span class="signal-name">BTC/USDT</span>
+          <span class="signal-badge buy">COMPRA</span>
+          <span class="signal-pct up">94%</span>
+        </div>
+        <div class="signal-row">
+          <span class="signal-name">ETH/USDT</span>
+          <span class="signal-badge buy">COMPRA</span>
+          <span class="signal-pct up">87%</span>
+        </div>
+        <div class="signal-row">
+          <span class="signal-name">SOL/USDT</span>
+          <span class="signal-badge hold">ESPERA</span>
+          <span class="signal-pct" style="color:var(--muted)">61%</span>
+        </div>
+        <div class="signal-row">
+          <span class="signal-name">AAPL</span>
+          <span class="signal-badge hold">ESPERA</span>
+          <span class="signal-pct" style="color:var(--muted)">55%</span>
+        </div>
+        <div class="signal-row">
+          <span class="signal-name">EUR/USD</span>
+          <span class="signal-badge sell">VENTA</span>
+          <span class="signal-pct down">79%</span>
+        </div>
+
+        <div class="ai-confidence">
+          <div class="sidebar-title" style="margin-top:1.2rem">Confianza IA</div>
+
+          <div class="conf-label"><span>BTC Tendencia</span><span>94%</span></div>
+          <div class="conf-bar"><div class="conf-fill" data-w="94"></div></div>
+
+          <div class="conf-label"><span>Volatilidad</span><span>72%</span></div>
+          <div class="conf-bar"><div class="conf-fill" data-w="72"></div></div>
+
+          <div class="conf-label"><span>Sentimiento</span><span>83%</span></div>
+          <div class="conf-bar"><div class="conf-fill" data-w="83"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ───────────────────────────────────────────────────── -->
+<section id="contacto">
+  <div class="contact-info reveal">
+    <span class="section-label">Contacto</span>
+    <h2 class="section-title">¿Listo para <em>empezar</em>?</h2>
+    <p>Habla con nuestro equipo y descubre cómo TradeSmart AI puede transformar tu estrategia de inversión.</p>
+
+    <div class="contact-detail">
+      <div class="ic">📧</div>
+      <span>hola@tradesmartai.com</span>
+    </div>
+    <div class="contact-detail">
+      <div class="ic">💬</div>
+      <span>Chat en vivo · 24 / 7</span>
+    </div>
+    <div class="contact-detail">
+      <div class="ic">🌎</div>
+      <span>Servicio en español, inglés y portugués</span>
+    </div>
+  </div>
+
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" id="fname" placeholder="Tu nombre" />
+      </div>
+      <div class="field">
+        <label>Apellido</label>
+        <input type="text" id="lname" placeholder="Tu apellido" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Correo electrónico</label>
+      <input type="email" id="email" placeholder="correo@ejemplo.com" />
+    </div>
+    <div class="field">
+      <label>Experiencia</label>
+      <select id="exp">
+        <option value="">Selecciona…</option>
+        <option>Principiante</option>
+        <option>Intermedio</option>
+        <option>Avanzado</option>
+        <option>Institucional</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Mensaje</label>
+      <textarea id="msg" placeholder="Cuéntanos sobre tus objetivos de trading…"></textarea>
+    </div>
+    <button class="form-submit" onclick="submitForm()">Enviar mensaje →</button>
+    <div id="form-msg">✅ ¡Mensaje enviado! Te contactaremos pronto.</div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <a href="#inicio" class="logo">Trade<span>Smart</span> AI</a>
+  <p>© 2025 TradeSmart AI. Todos los derechos reservados.</p>
+  <div class="footer-links">
+    <a href="#">Privacidad</a>
+    <a href="#">Términos</a>
+    <a href="#">API</a>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS ────────────────────────────────────────────────────── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+/* ── Hamburger ── */
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ── Scroll reveal ── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: .12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ── Confidence bars ── */
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.conf-fill').forEach(f => {
+        f.style.width = f.dataset.w + '%';
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .2 });
+document.querySelectorAll('.ai-confidence').forEach(el => barObs.observe(el));
+
+/* ── Chart.js price chart ── */
+function generateData(n, start, vol) {
+  const data = [start];
+  for (let i = 1; i < n; i++) {
+    const last = data[i - 1];
+    data.push(+(last + (Math.random() - 0.48) * vol).toFixed(2));
+  }
+  return data;
+}
+
+const labels = Array.from({length: 48}, (_, i) => {
+  const h = 9 + Math.floor(i / 2);
+  const m = i % 2 === 0 ? '00' : '30';
+  return `${h}:${m}`;
+});
+
+let chartData = generateData(48, 65800, 280);
+
+const ctx = document.getElementById('priceChart').getContext('2d');
+
+const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+gradient.addColorStop(0, 'rgba(0,229,255,.22)');
+gradient.addColorStop(1, 'rgba(0,229,255,0)');
+
+const priceChart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [{
+      data: chartData,
+      borderColor: '#00e5ff',
+      borderWidth: 2,
+      pointRadius: 0,
+      fill: true,
+      backgroundColor: gradient,
+      tension: .4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: {
+      callbacks: { label: ctx => ' $' + ctx.parsed.y.toLocaleString() },
+      backgroundColor: '#0d1a2e',
+      borderColor: '#1a2d4a',
+      borderWidth: 1,
+      titleColor: '#6a8aaa',
+      bodyColor: '#e2eaf5'
+    }},
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#6a8aaa', font: { family: 'DM Mono', size: 10 }, maxTicksLimit: 8 } },
+      y: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#6a8aaa', font: { family: 'DM Mono', size: 10 }, callback: v => '$' + (v/1000).toFixed(0) + 'K' } }
+    }
+  }
+});
+
+/* live ticker */
+setInterval(() => {
+  const last = chartData[chartData.length - 1];
+  const next = +(last + (Math.random() - 0.47) * 180).toFixed(2);
+  chartData.shift(); chartData.push(next);
+  priceChart.data.datasets[0].data = [...chartData];
+  priceChart.update('none');
+
+  const change = (((next - 65800) / 65800) * 100).toFixed(2);
+  document.getElementById('livePrice').textContent = '$' + next.toLocaleString();
+  const el = document.getElementById('liveChange');
+  if (change >= 0) { el.textContent = '▲ +' + change + '%'; el.style.background = 'rgba(0,255,153,.1)'; el.style.color = '#00ff99'; }
+  else             { el.textContent = '▼ '  + change + '%'; el.style.background = 'rgba(255,76,106,.1)'; el.style.color = '#ff4c6a'; }
+}, 1800);
+
+/* timeframe switch */
+function setTF(btn, tf) {
+  document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const vol = {H1:280, H4:500, D1:900, W1:1800}[tf.replace(/\D/g,'') + tf.slice(-1)] || 280;
+  chartData = generateData(48, 65800, vol);
+  priceChart.data.datasets[0].data = [...chartData];
+  priceChart.update();
+}
+
+/* ── Contact form ── */
+function submitForm() {
+  const f = document.getElementById('fname').value;
+  const e = document.getElementById('email').value;
+  if (!f || !e) { alert('Por favor completa tu nombre y correo.'); return; }
+  const msg = document.getElementById('form-msg');
+  msg.style.display = 'block';
+  setTimeout(() => {
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('exp').value = '';
+    document.getElementById('msg').value = '';
+    setTimeout(() => msg.style.display = 'none', 3000);
+  }, 800);
+}
+</script>
+</body>
+</html>
